@@ -13,18 +13,18 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.naming.AuthenticationException;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/company")
 public class AuthCompanyController {
 
     @Autowired
     private AuthCompanyUseCase authCompanyUseCase;
 
-    @PostMapping("/company")
+    @PostMapping("/auth")
     public ResponseEntity<Object> create(@RequestBody AuthCompanyDTO authCompanyDTO)  {
 
         try {
 
-            String execute = authCompanyUseCase.execute(authCompanyDTO);
+            var execute = authCompanyUseCase.execute(authCompanyDTO);
             return ResponseEntity.ok().body(execute);
 
         }catch (AuthenticationException e){
